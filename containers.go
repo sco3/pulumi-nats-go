@@ -28,7 +28,7 @@ func createNatsContainers(ctx *pulumi.Context) (pulumi.StringArrayOutput, error)
 			return pulumi.StringArrayOutput{}, err
 		}
 
-		configPath := filepath.Join(cwd, "..", "pulumi-nats", "nats-config", fmt.Sprintf("%d", i), "nats.conf")
+		configPath := filepath.Join(cwd, "nats-config", fmt.Sprintf("%d", i), "nats.conf")
 		if err := os.MkdirAll(filepath.Dir(configPath), 0755); err != nil {
 			return pulumi.StringArrayOutput{}, err
 		}
@@ -36,7 +36,7 @@ func createNatsContainers(ctx *pulumi.Context) (pulumi.StringArrayOutput, error)
 			return pulumi.StringArrayOutput{}, err
 		}
 
-		dataPath := filepath.Join(cwd, "..", "pulumi-nats", "nats-data", fmt.Sprintf("%d", i))
+		dataPath := filepath.Join(cwd, "nats-data", fmt.Sprintf("%d", i))
 		if err := os.MkdirAll(dataPath, 0755); err != nil {
 			return pulumi.StringArrayOutput{}, err
 		}
